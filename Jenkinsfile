@@ -1,8 +1,8 @@
 pipeline {
     agent any
 
-    tools {
-        sonarQube 'sonar-scanner'
+    environment {
+        SCANNER_HOME = tool 'sonar-scanner'
     }
 
     stages {
@@ -16,7 +16,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('Sonar-Server') {
                     sh '''
-                        $SCANNER_HOME/bin/sonar-scanner \
+                        ${SCANNER_HOME}/bin/sonar-scanner \
                         -Dsonar.projectKey=my-website \
                         -Dsonar.projectName=my-website \
                         -Dsonar.sources=.
