@@ -1,16 +1,1526 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My CI/CD Website</title>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; background-color: #f4f4f9; }
-        h1 { color: #2c3e50; }
-        p { color: #555; font-size: 18px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Your Mobile Shop Name] | Official PTA-Approved Smartphones & Best Deals</title>
+  <meta name="description" content="Shop the latest flagship, gaming, and budget smartphones at [Your Mobile Shop Name] in [Your City/Area, e.g., Lahore]. Official warranty, PTA-approved stock, easy monthly installments, and instant WhatsApp ordering.">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2336;
+      --bg-light: #f8fafc;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #0f172a;
+      --text-dark-muted: #475569;
+      --accent-primary: #2563eb;
+      --accent-primary-hover: #1d4ed8;
+      --accent-whatsapp: #16a34a;
+      --accent-whatsapp-hover: #15803d;
+      --accent-gold: #f59e0b;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --border-light: #e2e8f0;
+      --radius: 16px;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-light);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-name span.dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+    }
+
+    .brand-loc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: var(--accent-whatsapp);
+      color: #ffffff !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem !important;
+      font-weight: 700 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: #ffffff;
+      font-size: 1.4rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, #1e293b 0%, var(--bg-dark) 65%);
+      color: var(--text-light);
+      padding: 64px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-size: 0.825rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--accent-whatsapp);
+      color: #ffffff;
+      box-shadow: 0 10px 20px -5px rgba(22, 163, 74, 0.45);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--accent-whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .hero-showcase {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .showcase-badge {
+      position: absolute;
+      top: -14px;
+      right: 24px;
+      background: var(--accent-gold);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-mockup-art {
+      background: linear-gradient(160deg, #2563eb 0%, #0f172a 100%);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 20px;
+    }
+
+    .phone-svg {
+      width: 120px;
+      height: 160px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .showcase-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .showcase-specs {
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .showcase-price-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 14px 18px;
+      border-radius: 12px;
+      gap: 12px;
+    }
+
+    .showcase-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .showcase-installment {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Section Defaults */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: var(--text-dark-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+    }
+
+    /* Featured Phones Grid */
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .phone-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .phone-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    .phone-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .cat-flagship { background: #dbeafe; color: #1e40af; }
+    .cat-gaming { background: #fae8ff; color: #86198f; }
+    .cat-budget { background: #dcfce7; color: #166534; }
+
+    .pta-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .phone-visual {
+      height: 150px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .visual-1 { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+    .visual-2 { background: linear-gradient(135deg, #18181b, #3f3f46); }
+    .visual-3 { background: linear-gradient(135deg, #31102f, #701a75); }
+    .visual-4 { background: linear-gradient(135deg, #064e3b, #047857); }
+    .visual-5 { background: linear-gradient(135deg, #1e1b4b, #4338ca); }
+    .visual-6 { background: linear-gradient(135deg, #451a03, #b45309); }
+
+    .phone-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .specs-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .spec-item strong {
+      display: block;
+      color: var(--text-dark-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .spec-item span {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-block .price-main {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    .price-block .price-sub {
+      font-size: 0.78rem;
+      color: var(--text-dark-muted);
+    }
+
+    .btn-card {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-card:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Why Buy From Us */
+    .why-us {
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+    }
+
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: #dbeafe;
+      color: var(--accent-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .benefit-card p {
+      font-size: 0.9rem;
+      color: var(--text-dark-muted);
+    }
+
+    /* Limited-Time Ad Banner / Promo */
+    .promo-section {
+      padding: 40px 0;
+    }
+
+    .promo-banner {
+      background: linear-gradient(125deg, #090d16 0%, #1e3a8a 60%, #1d4ed8 100%);
+      border-radius: 24px;
+      padding: 44px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .promo-banner h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .promo-banner p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .countdown-box {
+      background: rgba(9, 13, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 6px;
+      border-radius: 10px;
+    }
+
+    .time-unit span {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .time-unit small {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Contact & Location Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-card, .inquiry-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-info-card h3, .inquiry-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .contact-sub {
+      color: var(--text-dark-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .quick-contact-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-call {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .btn-call:hover {
+      background: #1e293b;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .info-icon {
+      font-size: 1.2rem;
+      background: #f1f5f9;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-row strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .info-row span {
+      font-size: 0.9rem;
+      color: var(--text-dark-muted);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #f8fafc;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      background: #ffffff;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .confirmation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      border-radius: 12px;
+      color: #065f46;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      padding: 36px 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.875rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .phones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .promo-banner {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-dark);
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .phones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-contact-btns {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 60px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Assalam-o-Alaikum! CI/CD Pipeline Working!</h1>
-    <p>Deployed automatically via GitHub, Jenkins, SonarQube & Docker.</p>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand">
+        <span class="brand-name"><span class="dot"></span> [Your Mobile Shop Name]</span>
+        <span class="brand-loc">📍 [Your City/Area, e.g., Lahore] • Official Store</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#phones">Featured Phones</a>
+        <a href="#why-us">Why Buy From Us</a>
+        <a href="#promo">Flash Offer</a>
+        <a href="#contact">Location & Contact</a>
+        <a href="https://wa.me/923001234567?text=Hi%20%5BYour%20Mobile%20Shop%20Name%5D!%20I%20want%20to%20check%20latest%20mobile%20phone%20prices." target="_blank" rel="noopener" class="nav-cta">
+          💬 WhatsApp Us
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="promo-pill">⚡ 0% Markup Easy Monthly Installments Available</div>
+        <h1>Upgrade to the <span>Latest Smartphones</span> at Unbeatable Prices.</h1>
+        <p class="subtitle">
+          100% Genuine, Box-Packed &amp; Official PTA-Approved phones at <strong>[Your Mobile Shop Name]</strong> in <strong>[Your City/Area, e.g., Lahore]</strong>. Same-day delivery &amp; instant exchange deals.
+        </p>
+        <div class="hero-actions">
+          <a href="#phones" class="btn btn-primary">🔥 Shop Deals</a>
+          <a href="https://wa.me/923001234567?text=Assalam-o-Alaikum%20%5BYour%20Mobile%20Shop%20Name%5D!%20I%20want%20to%20place%20a%20WhatsApp%20order." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            💬 WhatsApp Order
+          </a>
+        </div>
+        <div class="hero-trust-row">
+          <div class="hero-trust-item">✅ Official Brand Warranty</div>
+          <div class="hero-trust-item">🛡️ PTA-Approved Stock</div>
+          <div class="hero-trust-item">🔄 Instant Trade-In</div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <span class="showcase-badge">Hot Deal of the Week</span>
+        <div class="phone-mockup-art">
+          <svg class="phone-svg" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="14" y="6" width="92" height="168" rx="18" fill="#090D16" stroke="#60A5FA" stroke-width="3"/>
+            <rect x="20" y="14" width="80" height="152" rx="13" fill="url(#screenGrad)"/>
+            <rect x="46" y="18" width="28" height="6" rx="3" fill="#090D16"/>
+            <circle cx="82" cy="36" r="10" fill="#1E293B" stroke="#93C5FD" stroke-width="2"/>
+            <circle cx="82" cy="60" r="10" fill="#1E293B" stroke="#93C5FD" stroke-width="2"/>
+            <defs>
+              <linearGradient id="screenGrad" x1="20" y1="14" x2="100" y2="166" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6"/>
+                <stop offset="0.5" stop-color="#1D4ED8"/>
+                <stop offset="1" stop-color="#0F172A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="showcase-title">Galaxy S25 Ultra 5G (12GB/512GB)</div>
+          <div class="showcase-specs">6.9" QHD+ AMOLED • Snapdragon 8 Elite • 200MP Pro Camera</div>
+        </div>
+        <div class="showcase-price-box">
+          <div>
+            <div class="showcase-price">PKR 389,999</div>
+            <div class="showcase-installment">Or from PKR 32,500/month</div>
+          </div>
+          <a href="#contact" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;" onclick="selectPhoneForInquiry('Galaxy S25 Ultra 5G (12GB/512GB)')">
+            Claim Deal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Phones Grid -->
+  <section id="phones">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">In Stock &amp; Ready for Pickup</span>
+        <h2>Featured Smartphones</h2>
+        <p>Filter by category to find your ideal daily driver, pro camera flagship, or high-FPS gaming beast.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Phone categories">
+        <button class="filter-btn active" data-filter="all">All Models (6)</button>
+        <button class="filter-btn" data-filter="flagship">Flagship</button>
+        <button class="filter-btn" data-filter="gaming">Gaming</button>
+        <button class="filter-btn" data-filter="budget">Budget</button>
+      </div>
+
+      <div class="phones-grid" id="phonesGrid">
+        <!-- Phone 1 -->
+        <article class="phone-card" data-category="flagship">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-flagship">Flagship</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-1">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="10" fill="#090D16" stroke="#60A5FA" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="7" fill="#1E3A8A"/>
+                <circle cx="22" cy="24" r="5" fill="#93C5FD"/>
+                <circle cx="22" cy="38" r="5" fill="#93C5FD"/>
+                <circle cx="35" cy="31" r="4" fill="#60A5FA"/>
+              </svg>
+            </div>
+            <h3>iPhone 16 Pro Max (256GB)</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.9" Super Retina</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>A18 Pro Chip</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>48MP Fusion Triple</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>4685 mAh • 33h Video</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 465,000</div>
+              <div class="price-sub">Official Mercantile Warranty</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('iPhone 16 Pro Max (256GB)')">Buy / Inquire</button>
+          </div>
+        </article>
+
+        <!-- Phone 2 -->
+        <article class="phone-card" data-category="flagship">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-flagship">Flagship</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-2">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="8" fill="#090D16" stroke="#A1A1AA" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="5" fill="#27272A"/>
+                <circle cx="20" cy="22" r="4.5" fill="#E4E4E7"/>
+                <circle cx="20" cy="34" r="4.5" fill="#E4E4E7"/>
+                <circle cx="20" cy="46" r="4.5" fill="#E4E4E7"/>
+              </svg>
+            </div>
+            <h3>Samsung Galaxy S25 Ultra</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.9" Dynamic AMOLED</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>Snapdragon 8 Elite</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>200MP Quad Zoom</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>5000 mAh • 45W Fast</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 389,999</div>
+              <div class="price-sub">1-Year Samsung Pakistan</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('Samsung Galaxy S25 Ultra')">Buy / Inquire</button>
+          </div>
+        </article>
+
+        <!-- Phone 3 -->
+        <article class="phone-card" data-category="gaming">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-gaming">Gaming</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-3">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="10" fill="#090D16" stroke="#E879F9" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="7" fill="#4A044E"/>
+                <path d="M22 45L42 65M42 45L22 65" stroke="#F0ABFC" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>ASUS ROG Phone 9 Pro</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.78" 185Hz AMOLED</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>Snapdragon 8 Elite</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>50MP Gimbal OIS</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>5800 mAh • 65W</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 295,000</div>
+              <div class="price-sub">AirTriggers + AeroCooler</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('ASUS ROG Phone 9 Pro')">Buy / Inquire</button>
+          </div>
+        </article>
+
+        <!-- Phone 4 -->
+        <article class="phone-card" data-category="gaming">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-gaming">Gaming</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-5">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="10" fill="#090D16" stroke="#818CF8" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="7" fill="#312E81"/>
+                <circle cx="32" cy="34" r="11" stroke="#A5B4FC" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <h3>POCO F7 Pro 5G (12GB/512GB)</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.67" 120Hz 2K OLED</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>Snapdragon 8 Gen 3</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>50MP Light Fusion OIS</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>6000 mAh • 90W Hyper</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 154,999</div>
+              <div class="price-sub">120 FPS PUBG / COD Ready</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('POCO F7 Pro 5G (12GB/512GB)')">Buy / Inquire</button>
+          </div>
+        </article>
+
+        <!-- Phone 5 -->
+        <article class="phone-card" data-category="budget">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-budget">Budget</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-4">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="10" fill="#090D16" stroke="#34D399" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="7" fill="#065F46"/>
+                <rect x="17" y="18" width="14" height="26" rx="4" fill="#6EE7B7"/>
+              </svg>
+            </div>
+            <h3>Redmi Note 14 Pro (8GB/256GB)</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.67" 120Hz AMOLED</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>Helio G100-Ultra</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>200MP AI Main Cam</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>5500 mAh • 45W Turbo</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 74,999</div>
+              <div class="price-sub">Best Value Under 75K</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('Redmi Note 14 Pro (8GB/256GB)')">Buy / Inquire</button>
+          </div>
+        </article>
+
+        <!-- Phone 6 -->
+        <article class="phone-card" data-category="budget">
+          <div>
+            <div class="card-top">
+              <span class="cat-badge cat-budget">Budget</span>
+              <span class="pta-tag">✓ PTA Approved</span>
+            </div>
+            <div class="phone-visual visual-6">
+              <svg width="64" height="110" viewBox="0 0 64 110" fill="none">
+                <rect x="4" y="4" width="56" height="102" rx="10" fill="#090D16" stroke="#FBBF24" stroke-width="2"/>
+                <rect x="8" y="9" width="48" height="92" rx="7" fill="#78350F"/>
+                <circle cx="24" cy="25" r="5" fill="#FDE68A"/>
+                <circle cx="24" cy="39" r="5" fill="#FDE68A"/>
+              </svg>
+            </div>
+            <h3>Samsung Galaxy A16 (8GB/256GB)</h3>
+            <div class="specs-list">
+              <div class="spec-item"><strong>Display</strong><span>6.7" 90Hz Super AMOLED</span></div>
+              <div class="spec-item"><strong>Processor</strong><span>Helio G99 Octa-Core</span></div>
+              <div class="spec-item"><strong>Camera</strong><span>50MP Triple + 13MP</span></div>
+              <div class="spec-item"><strong>Battery</strong><span>5000 mAh • 25W Fast</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="price-block">
+              <div class="price-main">PKR 56,500</div>
+              <div class="price-sub">6 Years OS Updates</div>
+            </div>
+            <button class="btn-card" onclick="selectPhoneForInquiry('Samsung Galaxy A16 (8GB/256GB)')">Buy / Inquire</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Buy From Us -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Trusted by 10,000+ Customers</span>
+        <h2>Why Buy From [Your Mobile Shop Name]?</h2>
+        <p>Zero hidden charges, transparent pricing, and complete peace of mind on every purchase.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <h3>100% PTA-Approved</h3>
+          <p>Every device comes with verified IMEI status and lifetime dual-SIM network approval across Pakistan.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">📜</div>
+          <h3>Official Brand Warranty</h3>
+          <p>Factory-sealed, pin-packed stock backed by 1-year official brand warranty and authorized service centers.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">💳</div>
+          <h3>Easy Monthly Installments</h3>
+          <p>Flexible 3 to 12-month installment plans available on major bank credit cards with instant approval.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🔄</div>
+          <h3>Best Trade-In Value</h3>
+          <p>Bring your old smartphone to our [Your City/Area, e.g., Lahore] store for an instant on-the-spot upgrade discount.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limited-Time Ad Banner / Promo -->
+  <section class="promo-section" id="promo">
+    <div class="container">
+      <div class="promo-banner">
+        <div>
+          <span class="promo-badge">🎁 Weekend Mega Bundle</span>
+          <h2>Free Wireless Earbuds + 45W Fast Charger with Every Flagship!</h2>
+          <p>Order any flagship or gaming smartphone before the timer hits zero and get a complimentary accessories bundle worth <strong>PKR 12,500</strong> absolutely free.</p>
+          <a href="#contact" class="btn btn-whatsapp" onclick="selectPhoneForInquiry('Weekend Mega Bundle Offer')">
+            ⚡ Lock In Free Bundle Now
+          </a>
+        </div>
+
+        <div class="countdown-box">
+          <div class="countdown-label">Offer Ends In</div>
+          <div class="timer-grid" id="countdownTimer">
+            <div class="time-unit">
+              <span id="days">02</span>
+              <small>Days</small>
+            </div>
+            <div class="time-unit">
+              <span id="hours">14</span>
+              <small>Hours</small>
+            </div>
+            <div class="time-unit">
+              <span id="minutes">45</span>
+              <small>Mins</small>
+            </div>
+            <div class="time-unit">
+              <span id="seconds">30</span>
+              <small>Secs</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Visit Us or Order Online</span>
+        <h2>Contact &amp; Store Location</h2>
+        <p>Message us on WhatsApp for live stock checks, cash discounts, or same-day rider delivery.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Store Details -->
+        <div class="contact-info-card">
+          <h3>[Your Mobile Shop Name]</h3>
+          <p class="contact-sub">Your trusted mobile destination in [Your City/Area, e.g., Lahore].</p>
+
+          <div class="quick-contact-btns">
+            <a href="https://wa.me/923001234567?text=Hi%20%5BYour%20Mobile%20Shop%20Name%5D!%20I%20would%20like%20to%20inquire%20about%20a%20phone." target="_blank" rel="noopener" class="btn btn-whatsapp">
+              💬 WhatsApp Chat
+            </a>
+            <a href="tel:+923001234567" class="btn btn-call">
+              📞 Call +92 300 1234567
+            </a>
+          </div>
+
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon">📍</div>
+              <div>
+                <strong>Store Address</strong>
+                <span>Shop #14, Ground Floor, Main Mobile Plaza, [Your City/Area, e.g., Lahore]</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">🕒</div>
+              <div>
+                <strong>Opening Hours</strong>
+                <span>Monday – Saturday: 11:30 AM – 10:30 PM<br>Sunday: 3:00 PM – 10:00 PM</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">🚚</div>
+              <div>
+                <strong>Delivery &amp; Pickup</strong>
+                <span>Same-day express cash-on-delivery within [Your City/Area, e.g., Lahore] &amp; insured nationwide shipping.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Order / Inquiry Form -->
+        <div class="inquiry-card">
+          <h3>Quick Order / Price Inquiry</h3>
+          <p class="contact-sub">Fill out the details below to send an instant order directly to our WhatsApp desk.</p>
+
+          <form id="inquiryForm">
+            <div class="form-group">
+              <label for="customerName">Your Name *</label>
+              <input type="text" id="customerName" placeholder="e.g., Ali Raza" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="customerPhone" placeholder="e.g., 0300-1234567" required>
+            </div>
+
+            <div class="form-group">
+              <label for="selectedPhone">Select Smartphone Model *</label>
+              <select id="selectedPhone" required>
+                <option value="iPhone 16 Pro Max (256GB)">iPhone 16 Pro Max (256GB) — PKR 465,000</option>
+                <option value="Samsung Galaxy S25 Ultra">Samsung Galaxy S25 Ultra — PKR 389,999</option>
+                <option value="ASUS ROG Phone 9 Pro">ASUS ROG Phone 9 Pro — PKR 295,000</option>
+                <option value="POCO F7 Pro 5G (12GB/512GB)">POCO F7 Pro 5G (12GB/512GB) — PKR 154,999</option>
+                <option value="Redmi Note 14 Pro (8GB/256GB)">Redmi Note 14 Pro (8GB/256GB) — PKR 74,999</option>
+                <option value="Samsung Galaxy A16 (8GB/256GB)">Samsung Galaxy A16 (8GB/256GB) — PKR 56,500</option>
+                <option value="Weekend Mega Bundle Offer">Weekend Mega Bundle Offer</option>
+                <option value="Other Model / Trade-In Inquiry">Other Model / Trade-In Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="orderType">Purchase Preference</label>
+              <select id="orderType">
+                <option value="Full Cash / Bank Transfer">Full Cash / Bank Transfer</option>
+                <option value="Monthly Installment Plan">Monthly Installment Plan</option>
+                <option value="Trade-In / Exchange Old Phone">Trade-In / Exchange Old Phone</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customerNotes">Color Preference or Notes (Optional)</label>
+              <textarea id="customerNotes" rows="2" placeholder="e.g., Titanium Black, need same-day delivery..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+                💬 Send Inquiry via WhatsApp
+              </button>
+            </div>
+
+            <div class="confirmation-box" id="confirmationBox"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong style="color: #ffffff;">[Your Mobile Shop Name]</strong> — [Your City/Area, e.g., Lahore]
+      </div>
+      <div>
+        Official PTA-Approved Smartphones • Prices subject to market updates.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // 2. Category Filtering for Featured Phones
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const phoneCards = document.querySelectorAll('.phone-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selectedCategory = btn.getAttribute('data-filter');
+
+        phoneCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Pre-select Phone in Inquiry Form & Scroll Smoothly
+    function selectPhoneForInquiry(phoneName) {
+      const selectEl = document.getElementById('selectedPhone');
+      let found = false;
+
+      for (let i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === phoneName) {
+          selectEl.selectedIndex = i;
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        const opt = document.createElement('option');
+        opt.value = phoneName;
+        opt.textContent = phoneName;
+        selectEl.appendChild(opt);
+        selectEl.value = phoneName;
+      }
+
+      const contactSection = document.getElementById('contact');
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('customerName').focus();
+      }, 600);
+    }
+
+    // 4. Limited-Time Promo Countdown Timer (58 hours rolling deadline)
+    (function startCountdown() {
+      const storageKey = 'mobileShopPromoEnd';
+      let endTime = localStorage.getItem(storageKey);
+
+      if (!endTime || parseInt(endTime, 10) <= Date.now()) {
+        endTime = Date.now() + (58 * 60 * 60 * 1000);
+        localStorage.setItem(storageKey, endTime.toString());
+      } else {
+        endTime = parseInt(endTime, 10);
+      }
+
+      function updateTimer() {
+        const now = Date.now();
+        let diff = endTime - now;
+
+        if (diff <= 0) {
+          endTime = Date.now() + (48 * 60 * 60 * 1000);
+          localStorage.setItem(storageKey, endTime.toString());
+          diff = endTime - now;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+
+    // 5. WhatsApp & Summary Confirmation Form Handler
+    const inquiryForm = document.getElementById('inquiryForm');
+    const confirmationBox = document.getElementById('confirmationBox');
+
+    inquiryForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const model = document.getElementById('selectedPhone').value;
+      const payment = document.getElementById('orderType').value;
+      const notes = document.getElementById('customerNotes').value.trim();
+
+      const shopWhatsAppNumber = '923001234567'; // Replace with your store's WhatsApp number
+      const message =
+        `Assalam-o-Alaikum [Your Mobile Shop Name]!\n\n` +
+        `*New Phone Order / Inquiry*\n` +
+        `• *Name:* ${name}\n` +
+        `• *Contact:* ${phone}\n` +
+        `• *Model:* ${model}\n` +
+        `• *Preference:* ${payment}\n` +
+        (notes ? `• *Notes:* ${notes}\n` : '') +
+        `\nPlease confirm availability and final price.`;
+
+      const whatsappURL = `https://wa.me/${shopWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+
+      confirmationBox.style.display = 'block';
+      confirmationBox.innerHTML =
+        `<strong>✅ Inquiry Ready for ${name}!</strong><br>` +
+        `Model: <strong>${model}</strong> (${payment}).<br>` +
+        `Opening WhatsApp now — or <a href="${whatsappURL}" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">click here to launch WhatsApp</a>.`;
+
+      window.open(whatsappURL, '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>
